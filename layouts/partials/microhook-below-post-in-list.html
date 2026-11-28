@@ -1,0 +1,19 @@
+{{/* Category and archive lists (Sumo list.html) show only the summary for a
+     post that has one, with no way into the rest. Give those posts a clear way
+     to read on: expand the full post in place, or open it. Posts without a
+     summary are already shown in full; "<!--more-->" posts keep Sumo's own
+     Read more button. */}}
+{{ if and .Title .Params.custom_summary (not (in .RawContent "<!--more-->")) }}
+<details class="top100-expand">
+  <summary class="top100-expand-toggle">
+    <span class="top100-expand-show">Show full post <span aria-hidden="true">▾</span></span>
+    <span class="top100-expand-hide">Hide full post <span aria-hidden="true">▴</span></span>
+  </summary>
+  <div class="top100-expand-body">
+    {{ .Content }}
+  </div>
+</details>
+<p class="top100-list-actions">
+  <a class="top100-read-on" href="{{ .Permalink }}">Read more <span aria-hidden="true">→</span></a>
+</p>
+{{ end }}
