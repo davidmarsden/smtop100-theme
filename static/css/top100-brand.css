@@ -792,3 +792,24 @@ time { color: #AAB6C3; }
   text-decoration: none !important;
 }
 .top100-read-on:hover { text-decoration: underline !important; }
+
+/* Tables in posts (e.g. Mister TRX's stats): too wide for a phone, they used to
+   push the whole page sideways. Scroll the table on its own instead. */
+.page-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-variant-numeric: tabular-nums;
+}
+.page-content th,
+.page-content td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(203,213,225,.16);
+  white-space: nowrap;
+  text-align: left;
+}
+.page-content th { color: #F8FAFC; font-weight: 800; border-bottom-color: rgba(16,185,129,.55); }
+.page-content tbody tr:hover { background: rgba(255,255,255,.04); }
