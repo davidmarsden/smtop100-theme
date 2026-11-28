@@ -748,3 +748,47 @@ time { color: #AAB6C3; }
   .top100-vacancies-paths { grid-template-columns: 1fr; }
   .top100-vacancies { padding: 20px 18px; }
 }
+
+/* Category/archive lists: posts with a summary get "Show full post" (expand in
+   place) and "Read more" (open the post). See microhook-below-post-in-list.html. */
+.post-preview .p-summary p:empty { display: none; }
+.top100-expand { margin: 14px 0 0; padding: 0 20px; }
+.top100-expand-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  color: #052b22;
+  background: var(--top100-emerald);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.top100-expand-toggle::-webkit-details-marker { display: none; }
+.top100-expand-toggle:hover { filter: brightness(1.08); }
+.top100-expand-toggle:focus-visible { outline: 3px solid #F8FAFC; outline-offset: 3px; }
+.top100-expand-hide,
+.top100-expand[open] .top100-expand-show { display: none; }
+.top100-expand[open] .top100-expand-hide { display: inline; }
+.top100-expand[open] .top100-expand-toggle {
+  color: #F8FAFC;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(203,213,225,.35);
+}
+.top100-expand-body {
+  margin-top: 18px;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--top100-emerald);
+  overflow-x: auto;
+}
+.top100-expand-body img { max-width: 100%; height: auto; }
+.top100-list-actions { margin: 12px 0 0; padding: 0 20px; }
+.top100-read-on {
+  font-weight: 800;
+  color: var(--top100-emerald) !important;
+  text-decoration: none !important;
+}
+.top100-read-on:hover { text-decoration: underline !important; }
